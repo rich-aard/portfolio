@@ -96,6 +96,9 @@ filters.addEventListener("click", (event) => {
     project.hidden = category !== "all" && project.dataset.category !== category;
   }
   const visible = projects.filter((project) => !project.hidden);
+  visible.forEach((project, index) => {
+    project.querySelector("summary .meta").textContent = String(index + 1).padStart(2, "0");
+  });
   if (!visible.some((project) => project.open)) visible[0].open = true;
 });
 filters.hidden = false;

@@ -64,9 +64,9 @@
           <button data-filter="vision" aria-pressed="false">Computer vision</button>
         </div>
         <details data-category="ai" open>
-          <summary><span class="meta">01</span>Contextual RAG Engine</summary>
+          <summary><span class="meta">01</span>Conversational PDF Question Answering with RAG</summary>
           <div class="study">
-            <p>Ask a follow-up question without repeating the context. The engine uses the conversation to refine each query and searches for relevant passages by meaning.</p>
+            <p>I built a chatbot that answers questions across multiple uploaded PDFs. It keeps each session’s chat history separate so you can ask follow-up questions without repeating the context. The app runs on Streamlit Cloud.</p>
             <svg class="search" viewBox="0 0 520 280" role="img" aria-label="A passage is retrieved from a stack of documents">
               <defs>
                 <g id="page" stroke="#222" fill="#faf9f3">
@@ -79,9 +79,9 @@
               <g fill="#ca481b"><rect x="126" y="162" width="94" height="18"/><rect x="326" y="112" width="133" height="74"/></g>
               <path stroke="white" stroke-width="2" d="M341 135H443M341 149H443M341 163H406"/>
             </svg>
-            <h3>Retrieval</h3>
-            <p>I split documents into passages by semantic similarity. FAISS looks up passages using the reformulated question, then Llama uses that context to answer.</p>
-            <p class="stack">Llama 3.3 · FAISS · Groq · LangChain</p>
+            <h3>Retrieval and generation</h3>
+            <p>The chatbot uses Hugging Face’s all-MiniLM-L6-v2 to embed PDF passages and stores the embeddings in an in-memory FAISS index. It uses the conversation history to rewrite follow-up questions as standalone queries, then retrieves relevant passages. GPT-OSS-120B generates an answer from those passages via the Groq API.</p>
+            <p class="stack">Python · Hugging Face · FAISS · GPT-OSS-120B · Groq · Streamlit</p>
             <div class="actions">
               <a href="https://ragchatbot-232.streamlit.app/">Live demo ↗</a>
               <a href="https://github.com/rich-aard/RAG_CHATBOT">Source code ↗</a>
