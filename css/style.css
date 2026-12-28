@@ -27,8 +27,8 @@ a:hover, summary:hover, button:hover, span:not(.meta) { color: var(--accent); }
 .skip:focus { position: fixed; z-index: 2; background: var(--paper); padding: 1rem; }
 p, dd, address { color: var(--muted); }
 p + p { margin-top: 1em; }
-button, select { background: transparent; color: inherit; font: inherit; border: 0; cursor: pointer; padding: 0; }
-.bar, .actions, footer, .filters, .theme {
+button { background: transparent; color: inherit; font: inherit; border: 0; cursor: pointer; padding: 0; }
+.bar, .actions, footer, .filters {
   display: flex;
   gap: 1.3rem;
   align-items: center;
@@ -54,9 +54,17 @@ header {
   border-right: 1px solid var(--rule);
 }
 .monogram { font: 700 1.65rem var(--display); letter-spacing: -.08em; }
-.theme { gap: .45rem; font-size: 1.15rem; }
-select { font-size: .875rem; padding-block: .5rem; }
-option { color: var(--ink); background: var(--paper); }
+.theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  border-radius: 50%;
+}
+.theme:hover { background: var(--paper); }
+.theme[aria-pressed="false"] .sun,
+.theme[aria-pressed="true"] .moon { display: none; }
 .meta, .stack, .study h3 {
   font: .78rem/1.6 var(--mono);
   color: var(--muted);
@@ -105,7 +113,7 @@ details[open] .meta, .study h3 { color: var(--accent); }
 .study { padding: 0 0 2rem 2.5rem; }
 .study h3 { margin: 1.3rem 0 .45rem; }
 .stack { margin: 1.25rem 0; }
-svg { display: block; width: 100%; max-height: 275px; margin: 1.4rem 0; background: #20201e; }
+.study svg { display: block; width: 100%; max-height: 275px; margin: 1.4rem 0; background: #20201e; }
 .search { background: #e8e6de; }
 .study .actions a { border-bottom: 1px solid var(--accent); }
 

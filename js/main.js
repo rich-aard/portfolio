@@ -59,17 +59,29 @@ async function submitMessage(event) {
 
 form.addEventListener("submit", submitMessage);
 
-const theme = document.querySelector(".theme select");
-theme.value = document.documentElement.dataset.theme || "system";
-theme.addEventListener("change", () => {
-  document.documentElement.dataset.theme = theme.value;
+const themeButton = document.querySelector(".theme");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function updateThemeButton() {
+  const preference = document.documentElement.dataset.theme;
+  const dark = preference ? preference === "dark" : systemDark.matches;
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode";
+}
+
+themeButton.addEventListener("click", () => {
+  const next = themeButton.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  updateThemeButton();
   try {
-    localStorage.setItem("portfolio-theme", theme.value);
+    localStorage.setItem("portfolio-theme", next);
   } catch {
     // The current page still changes theme when storage is unavailable.
   }
 });
-theme.parentElement.hidden = false;
+systemDark.addEventListener("change", updateThemeButton);
+updateThemeButton();
+themeButton.hidden = false;
 
 const filters = document.querySelector(".filters");
 const projects = [...document.querySelectorAll("details[data-category]")];
