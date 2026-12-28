@@ -10,7 +10,7 @@
       } catch {}
     </script>
     <title>Richard Khewa Limbu | AI/ML &amp; Backend Engineer</title>
-    <meta name="description" content="Richard Khewa Limbu, an AI and backend engineer in Kathmandu. Selected work in document search, AI agents and computer vision." />
+    <meta name="description" content="Richard Khewa Limbu, an AI and backend engineer in Kathmandu. Selected work in document search, recommendation systems and computer vision." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" />
@@ -49,7 +49,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="actions">
-        <a href="assets/RichardCV.pdf" download="Richard_Limbu_Resume.pdf">Résumé ↗</a>
+        <a href="assets/RichardKhewaLimbu_Resume.pdf" download="Richard_Limbu_Resume.pdf">Résumé ↗</a>
         <a href="https://github.com/rich-aard">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/richard-limbu/">LinkedIn ↗</a>
       </div>
@@ -58,50 +58,12 @@
       <section id="portfolio">
         <h2>Selected work</h2>
         <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button data-filter="all" aria-pressed="true">All (5)</button>
+          <button data-filter="all" aria-pressed="true">All (4)</button>
           <button data-filter="ai" aria-pressed="false">Generative AI</button>
           <button data-filter="vision" aria-pressed="false">Computer vision</button>
         </div>
         <details data-category="ai" open>
-          <summary><span class="meta">01</span>Multi-AI Agent Workspace</summary>
-          <div class="study">
-            <p>I built a workspace that delegates tasks to specialized agents. A routing graph tracks progress and decides which agent or tool to call next.</p>
-            <svg viewBox="0 0 520 280" role="img" aria-label="One router distributes tasks among three agents">
-              <defs>
-                <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                  <circle cx="7" cy="7" r="1" fill="#454541"/>
-                </pattern>
-              </defs>
-              <rect width="520" height="280" fill="url(#dots)"/>
-              <g stroke="#f8f8f5" fill="none">
-                <path d="M70 140H447 M218 140C310 140 282 52 370 52H447 M218 140C310 140 282 228 370 228H447"/>
-                <circle cx="218" cy="140" r="46" stroke-dasharray="3 5"/>
-                <circle cx="70" cy="140" r="8" fill="#faf9f3"/>
-                <g fill="#20201e" stroke-width="2">
-                  <circle cx="425" cy="52" r="22"/><circle cx="425" cy="140" r="22"/><circle cx="425" cy="228" r="22"/>
-                </g>
-              </g>
-              <circle cx="218" cy="140" r="32" fill="#e85b29"/>
-              <g fill="#faf9f3" font-family="monospace" font-size="13" text-anchor="middle">
-                <text x="70" y="118">Task</text>
-                <text x="218" y="210">Router</text>
-                <text x="425" y="57">A</text>
-                <text x="425" y="145">B</text>
-                <text x="425" y="233">C</text>
-                <text x="425" y="272">Agents</text>
-              </g>
-            </svg>
-            <h3>Task routing</h3>
-            <p>The graph keeps a shared record of the task as it moves between agents. Each handoff depends on the current state, so the sequence can change as tools return results.</p>
-            <p class="stack">LangChain · FastAPI · Streamlit</p>
-            <div class="actions">
-              <a href="https://multi-ai-agent-21.streamlit.app/">Live demo ↗</a>
-              <a href="https://github.com/rich-aard/MULTI_AI_AGENT">Source code ↗</a>
-            </div>
-          </div>
-        </details>
-        <details data-category="ai">
-          <summary><span class="meta">02</span>Contextual RAG Engine</summary>
+          <summary><span class="meta">01</span>Contextual RAG Engine</summary>
           <div class="study">
             <p>Ask a follow-up question without repeating the context. The engine uses the conversation to refine each query and searches for relevant passages by meaning.</p>
             <svg class="search" viewBox="0 0 520 280" role="img" aria-label="A passage is retrieved from a stack of documents">
@@ -126,7 +88,7 @@
           </div>
         </details>
         <details data-category="vision">
-          <summary><span class="meta">03</span>Skin Lesion Classification</summary>
+          <summary><span class="meta">02</span>Skin Lesion Classification</summary>
           <div class="study">
             <p>I fine-tuned ResNet18 on HAM10000 to classify seven types of skin lesions. With custom data augmentation, the model reached 84.2% validation accuracy.</p>
             <h3>Evaluation</h3>
@@ -138,7 +100,7 @@
           </div>
         </details>
         <details data-category="vision">
-          <summary><span class="meta">04</span>CycleGAN Manga Colorizer</summary>
+          <summary><span class="meta">03</span>CycleGAN Manga Colorizer</summary>
           <div class="study">
             <p>Our team of four built a system to colorize grayscale manga. I built a convolutional classifier and optimized the training pipeline.</p>
             <h3>Training</h3>
@@ -147,7 +109,7 @@
           </div>
         </details>
         <details data-category="ai">
-          <summary><span class="meta">05</span>AI Anime &amp; Manga Recommender</summary>
+          <summary><span class="meta">04</span>AI Anime &amp; Manga Recommender</summary>
           <div class="study">
             <p>A conversational search tool for over 85,000 titles. It expands queries and balances relevance with variety so similar titles don’t crowd out other recommendations.</p>
             <h3>Ranking</h3>
