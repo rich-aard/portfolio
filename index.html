@@ -3,150 +3,180 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <title>Richard Khewa Limbu | AI/ML &amp; Backend Engineer</title>
     <meta name="description" content="Richard Khewa Limbu, an AI and backend engineer in Kathmandu. Selected work in document search, AI agents and computer vision." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=2" />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=2" defer></script>
   </head>
   <body id="home">
     <a class="skip" href="#main">Skip to content</a>
+
     <header>
-      <a class="brand" href="#home">Richard Khewa Limbu</a>
-      <nav aria-label="Main">
-        <a href="#portfolio">Work</a>
+      <div class="bar">
+        <a href="#home" class="monogram" aria-label="Home">RKL<span>.</span></a>
+        <label class="theme" hidden>◐
+          <select aria-label="Color theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+      <div class="identity">
+        <p class="meta">Kathmandu, Nepal</p>
+        <h1>Richard<br />Khewa Limbu<span>.</span></h1>
+        <p class="role">AI/ML &amp; Backend Engineer</p>
+        <p>I build tools for searching documents, coordinating AI agents and classifying images.</p>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#portfolio" aria-current="location">Selected work</a>
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#services">Expertise</a>
         <a href="#contact">Contact</a>
-        <a href="assets/RichardCV.pdf" download="Richard_Limbu_Resume.pdf">Resume ↗</a>
       </nav>
+      <div class="actions">
+        <a href="assets/RichardCV.pdf" download="Richard_Limbu_Resume.pdf">Résumé ↗</a>
+        <a href="https://github.com/rich-aard">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/richard-limbu/">LinkedIn ↗</a>
+      </div>
     </header>
-
     <main id="main">
-      <section class="hero" aria-labelledby="nameplate">
-        <div>
-          <p class="meta location">Kathmandu, Nepal</p>
-          <h1 id="nameplate">Richard<br />Khewa Limbu<span>.</span></h1>
-          <p class="role">AI/ML &amp; Backend Engineer</p>
-          <p class="intro">I build systems that search documents, coordinate AI agents and classify images.</p>
-        </div>
-        <figure>
-          <canvas width="1200" height="1240" aria-label="A mountain range beneath a burnt orange sun" role="img"></canvas>
-          <figcaption class="meta">27.7° N &nbsp; 85.3° E</figcaption>
-        </figure>
-        <div class="actions">
-          <a href="#portfolio">View selected work <span>↓</span></a>
-          <a href="https://github.com/rich-aard">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/richard-limbu/">LinkedIn ↗</a>
-        </div>
-      </section>
-
       <section id="portfolio">
-        <h2><span>01 /</span> Selected work</h2>
-        <article class="feature">
-          <div>
-            <p class="meta">Generative AI</p>
-            <h3>Multi-AI Agent Workspace</h3>
+        <h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button data-filter="all" aria-pressed="true">All (5)</button>
+          <button data-filter="ai" aria-pressed="false">Generative AI</button>
+          <button data-filter="vision" aria-pressed="false">Computer vision</button>
+        </div>
+        <details data-category="ai" open>
+          <summary><span class="meta">01</span>Multi-AI Agent Workspace</summary>
+          <div class="study">
             <p>I built a workspace that delegates tasks to specialized agents. A routing graph tracks progress and decides which agent or tool to call next.</p>
+            <svg viewBox="0 0 520 280" role="img" aria-label="One router distributes tasks among three agents">
+              <defs>
+                <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                  <circle cx="7" cy="7" r="1" fill="#454541"/>
+                </pattern>
+              </defs>
+              <rect width="520" height="280" fill="url(#dots)"/>
+              <g stroke="#f8f8f5" fill="none">
+                <path d="M70 140H447 M218 140C310 140 282 52 370 52H447 M218 140C310 140 282 228 370 228H447"/>
+                <circle cx="218" cy="140" r="46" stroke-dasharray="3 5"/>
+                <circle cx="70" cy="140" r="8" fill="#faf9f3"/>
+                <g fill="#20201e" stroke-width="2">
+                  <circle cx="425" cy="52" r="22"/><circle cx="425" cy="140" r="22"/><circle cx="425" cy="228" r="22"/>
+                </g>
+              </g>
+              <circle cx="218" cy="140" r="32" fill="#e85b29"/>
+              <g fill="#faf9f3" font-family="monospace" font-size="13" text-anchor="middle">
+                <text x="70" y="118">Task</text>
+                <text x="218" y="210">Router</text>
+                <text x="425" y="57">A</text>
+                <text x="425" y="145">B</text>
+                <text x="425" y="233">C</text>
+                <text x="425" y="272">Agents</text>
+              </g>
+            </svg>
+            <h3>Task routing</h3>
+            <p>The graph keeps a shared record of the task as it moves between agents. Each handoff depends on the current state, so the sequence can change as tools return results.</p>
             <p class="stack">LangChain · FastAPI · Streamlit</p>
             <div class="actions">
               <a href="https://multi-ai-agent-21.streamlit.app/">Live demo ↗</a>
               <a href="https://github.com/rich-aard/MULTI_AI_AGENT">Source code ↗</a>
             </div>
           </div>
-          <svg viewBox="0 0 520 280" role="img" aria-label="One router distributes tasks among three agents">
-            <defs>
-              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="7" cy="7" r="1" fill="#454541"/>
-              </pattern>
-            </defs>
-            <rect width="520" height="280" fill="url(#dots)"/>
-            <g stroke="#f8f8f5" fill="none">
-              <path d="M70 140H447 M218 140C310 140 282 52 370 52H447 M218 140C310 140 282 228 370 228H447"/>
-              <circle cx="218" cy="140" r="46" stroke-dasharray="3 5"/>
-              <circle cx="70" cy="140" r="8" fill="#faf9f3"/>
-              <g fill="#20201e" stroke-width="2">
-                <circle cx="425" cy="52" r="22"/><circle cx="425" cy="140" r="22"/><circle cx="425" cy="228" r="22"/>
-              </g>
-            </g>
-            <circle cx="218" cy="140" r="32" fill="#e85b29"/>
-          </svg>
-        </article>
-        <article class="feature">
-          <div>
-            <p class="meta">Document search</p>
-            <h3>Contextual RAG Engine</h3>
+        </details>
+        <details data-category="ai">
+          <summary><span class="meta">02</span>Contextual RAG Engine</summary>
+          <div class="study">
             <p>Ask a follow-up question without repeating the context. The engine uses the conversation to refine each query and searches for relevant passages by meaning.</p>
+            <svg class="search" viewBox="0 0 520 280" role="img" aria-label="A passage is retrieved from a stack of documents">
+              <defs>
+                <g id="page" stroke="#222" fill="#faf9f3">
+                  <rect width="121" height="156"/>
+                  <path d="M16 25H65 M16 49H105 M16 59H105 M16 69H83 M16 109H105 M16 119H105 M16 129H92"/>
+                </g>
+              </defs>
+              <use href="#page" x="71" y="43"/><use href="#page" x="91" y="63"/><use href="#page" x="111" y="83"/>
+              <path stroke="#b5411a" stroke-dasharray="4 4" d="M220 170L326 130M220 180L326 177"/>
+              <g fill="#ca481b"><rect x="126" y="162" width="94" height="18"/><rect x="326" y="112" width="133" height="74"/></g>
+              <path stroke="white" stroke-width="2" d="M341 135H443M341 149H443M341 163H406"/>
+            </svg>
+            <h3>Retrieval</h3>
+            <p>I split documents into passages by semantic similarity. FAISS looks up passages using the reformulated question, then Llama uses that context to answer.</p>
             <p class="stack">Llama 3.3 · FAISS · Groq · LangChain</p>
             <div class="actions">
               <a href="https://ragchatbot-232.streamlit.app/">Live demo ↗</a>
               <a href="https://github.com/rich-aard/RAG_CHATBOT">Source code ↗</a>
             </div>
           </div>
-          <svg class="search" viewBox="0 0 520 280" role="img" aria-label="A passage is retrieved from a stack of documents">
-            <defs>
-              <g id="page" stroke="#222" fill="#faf9f3">
-                <rect width="121" height="156"/>
-                <path d="M16 25H65 M16 49H105 M16 59H105 M16 69H83 M16 109H105 M16 119H105 M16 129H92"/>
-              </g>
-            </defs>
-            <use href="#page" x="71" y="43"/><use href="#page" x="91" y="63"/><use href="#page" x="111" y="83"/>
-            <path stroke="#b5411a" stroke-dasharray="4 4" d="M220 170L326 130M220 180L326 177"/>
-            <g fill="#ca481b"><rect x="126" y="162" width="94" height="18"/><rect x="326" y="112" width="133" height="74"/></g>
-            <path stroke="white" stroke-width="2" d="M341 135H443M341 149H443M341 163H406"/>
-          </svg>
-        </article>
-        <article>
-          <h3>Skin Lesion Classification</h3>
-          <div>
+        </details>
+        <details data-category="vision">
+          <summary><span class="meta">03</span>Skin Lesion Classification</summary>
+          <div class="study">
             <p>I fine-tuned ResNet18 on HAM10000 to classify seven types of skin lesions. With custom data augmentation, the model reached 84.2% validation accuracy.</p>
+            <h3>Evaluation</h3>
+            <p>The validation score measures accuracy across all seven classes. It doesn’t show how often the model misses a particular lesion type.</p>
             <p class="stack">PyTorch · Scikit-learn · NumPy</p>
-            <a href="https://github.com/rich-aard/skin-lesion-classifier">Source code ↗</a>
+            <div class="actions">
+              <a href="https://github.com/rich-aard/skin-lesion-classifier">Source code ↗</a>
+            </div>
           </div>
-        </article>
-        <article>
-          <h3>CycleGAN Manga Colorizer</h3>
-          <div>
+        </details>
+        <details data-category="vision">
+          <summary><span class="meta">04</span>CycleGAN Manga Colorizer</summary>
+          <div class="study">
             <p>Our team of four built a system to colorize grayscale manga. I built a convolutional classifier and optimized the training pipeline.</p>
+            <h3>Training</h3>
+            <p>CycleGAN learns two mappings, from grayscale to color and back again. Comparing the reconstructed image with the original helps preserve the structure of the drawing.</p>
             <p class="stack">PyTorch · CycleGAN · Computer vision</p>
           </div>
-        </article>
-        <article>
-          <h3>AI Anime &amp; Manga Recommender</h3>
-          <div>
+        </details>
+        <details data-category="ai">
+          <summary><span class="meta">05</span>AI Anime &amp; Manga Recommender</summary>
+          <div class="study">
             <p>A conversational search tool for over 85,000 titles. It expands queries and balances relevance with variety so similar titles don’t crowd out other recommendations.</p>
+            <h3>Ranking</h3>
+            <p>I used maximal marginal relevance to select titles. Each pick is scored against both the search query and the titles already selected, reducing repetition.</p>
             <p class="stack">Llama 3.3 · FAISS · Groq · LangChain · Hugging Face · Streamlit</p>
-            <a href="https://github.com/rich-aard/AI_Anime_Manga_Recommender">Source code ↗</a>
+            <div class="actions">
+              <a href="https://github.com/rich-aard/AI_Anime_Manga_Recommender">Source code ↗</a>
+            </div>
           </div>
-        </article>
+        </details>
+      </section>
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">I’m a computer engineering graduate based in Kathmandu.</p>
+        <p>My work spans machine learning and backend development. I’m especially interested in how an application keeps track of a conversation, finds the right information and decides when to use a tool.</p>
+        <p>I work with Django and FastAPI to connect models to databases and web applications.</p>
       </section>
 
-      <section id="about">
-        <h2><span>02 /</span> About</h2>
-        <div class="split">
-          <div>
-            <p class="lead">I’m a computer engineering graduate based in Kathmandu.</p>
-            <p>My work spans machine learning and backend development. I’m especially interested in how an application keeps track of a conversation, finds the right information and decides when to use a tool.</p>
-            <p>I work with Django and FastAPI to connect models to databases and web applications.</p>
-          </div>
-          <div>
-            <h3 class="meta">Experience</h3>
-            <h4>Django Intern · Sajilo Life Pvt. Ltd.</h4>
-            <p class="stack">May – August 2025</p>
-            <p>I built responsive Django views and templates, added sign-in through multiple providers with Allauth and wrote queries with the Django ORM.</p>
-            <h3 class="meta">Education</h3>
-            <h4>Bachelor of Computer Engineering</h4>
-            <p>Khwopa College of Engineering · 2021–2025</p>
-            <h4>Higher Secondary Education, Science</h4>
-            <p>Takshashila Academy and College · 2018–2020</p>
-          </div>
-        </div>
+      <section id="experience">
+        <h2>Experience</h2>
+        <h3>Django Intern · Sajilo Life Pvt. Ltd.</h3>
+        <p class="stack">May – August 2025</p>
+        <p>I built responsive Django views and templates, added sign-in through multiple providers with Allauth and wrote queries with the Django ORM.</p>
+        <h2>Education</h2>
+        <h3>Bachelor of Computer Engineering</h3>
+        <p>Khwopa College of Engineering · 2021–2025</p>
+        <h3>Higher Secondary Education, Science</h3>
+        <p>Takshashila Academy and College · 2018–2020</p>
       </section>
 
       <section id="services">
-        <h2><span>03 /</span> Expertise</h2>
+        <h2>Expertise</h2>
         <dl>
           <dt>Machine learning</dt><dd>PyTorch, Scikit-learn, Pandas, NumPy</dd>
           <dt>Generative AI</dt><dd>LangChain, LangGraph, FAISS, retrieval-augmented generation</dd>
@@ -157,10 +187,10 @@
       </section>
 
       <section id="contact">
-        <h2><span>04 /</span> Contact</h2>
+        <h2>Contact</h2>
         <div class="split">
           <div>
-            <p class="invitation">Let’s work<br />together<span>.</span></p>
+            <p class="invitation">Let’s work together<span>.</span></p>
             <address>
               <a href="mailto:richardkhewa65@gmail.com">richardkhewa65@gmail.com ↗</a>
               <a href="tel:+9779844341184">+977 9844341184</a>
@@ -172,18 +202,13 @@
             <label>Email<input type="email" name="email" autocomplete="email" required /></label>
             <label>Message<textarea name="message" rows="3" required></textarea></label>
             <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot" />
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAFUhTxHCWWbivyur" data-theme="light" data-size="flexible"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAFUhTxHCWWbivyur" data-theme="auto" data-size="flexible"></div>
             <button type="submit" class="submit-btn">Send message ↗</button>
             <p id="form-status" role="status"></p>
           </form>
         </div>
       </section>
+      <footer>© 2026 Richard Khewa Limbu <a href="#home">Back to top ↑</a></footer>
     </main>
-    <footer>
-      <small>© 2026 Richard Khewa Limbu</small>
-      <a href="https://github.com/rich-aard">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/richard-limbu/">LinkedIn ↗</a>
-      <a href="#home">Back to top ↑</a>
-    </footer>
   </body>
 </html>

@@ -59,60 +59,45 @@ async function submitMessage(event) {
 
 form.addEventListener("submit", submitMessage);
 
-// A fixed seed keeps the same ridge lines and print texture on every visit.
-function drawLandscape(canvas) {
-  const ctx = canvas.getContext("2d");
-  const { width, height } = canvas;
-  let seed = 2707;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
+const theme = document.querySelector(".theme select");
+theme.value = document.documentElement.dataset.theme || "system";
+theme.addEventListener("change", () => {
+  document.documentElement.dataset.theme = theme.value;
+  try {
+    localStorage.setItem("portfolio-theme", theme.value);
+  } catch {
+    // The current page still changes theme when storage is unavailable.
   }
+});
+theme.parentElement.hidden = false;
 
-  ctx.fillStyle = "#eceae1";
-  ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = "#d74c1b";
-  ctx.beginPath();
-  ctx.arc(787, 398, 229, 0, Math.PI * 2);
-  ctx.fill();
-
-  function ridge(color, points) {
-    function segment(x, y, endX, endY) {
-      const span = endX - x;
-      if (span <= 2) {
-        ctx.lineTo(endX, endY);
-        return;
-      }
-      const midX = x + span / 2;
-      const midY = (y + endY) / 2 + (random() - .5) * span ** .8;
-      segment(x, y, midX, midY);
-      segment(midX, midY, endX, endY);
-    }
-
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    ctx.lineTo(0, points[0]);
-    const step = width / (points.length - 1);
-    for (let i = 1; i < points.length; i++) {
-      segment((i - 1) * step, points[i - 1], i * step, points[i]);
-    }
-    ctx.lineTo(width, height);
-    ctx.fill();
+const filters = document.querySelector(".filters");
+const projects = [...document.querySelectorAll("details[data-category]")];
+filters.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const category = button.dataset.filter;
+  for (const choice of filters.querySelectorAll("button")) {
+    choice.setAttribute("aria-pressed", String(choice === button));
   }
-
-  ridge("#c7c5bc", [590, 505, 574, 490, 385, 510, 560, 620, 505, 580, 490, 380, 440]);
-  ridge("#989891", [710, 630, 660, 542, 610, 650, 728, 674, 606, 552, 460]);
-  ridge("#656662", [490, 530, 670, 735, 790, 820, 786, 890, 923]);
-  ridge("#393b38", [1050, 955, 890, 900, 810, 730, 690, 570]);
-  ridge("#181916", [745, 805, 935, 970, 1070, 1120, 1070, 1025, 900]);
-
-  const print = ctx.getImageData(0, 0, width, height);
-  for (let i = 0; i < print.data.length; i += 4) {
-    const grain = (random() - .5) * 64;
-    for (let c = 0; c < 3; c++) print.data[i + c] += grain;
+  for (const project of projects) {
+    project.hidden = category !== "all" && project.dataset.category !== category;
   }
-  ctx.putImageData(print, 0, 0);
+  const visible = projects.filter((project) => !project.hidden);
+  if (!visible.some((project) => project.open)) visible[0].open = true;
+});
+filters.hidden = false;
+
+const links = [...document.querySelectorAll("nav a")];
+const sections = links.map((link) => document.querySelector(link.hash));
+function markSection() {
+  const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= window.innerHeight * .3);
+  const current = bottom ? links.at(-1) : links[Math.max(index, 0)];
+  if (current.hasAttribute("aria-current")) return;
+  for (const link of links) link.removeAttribute("aria-current");
+  current.setAttribute("aria-current", "location");
 }
-
-drawLandscape(document.querySelector("canvas"));
+window.addEventListener("scroll", markSection, { passive: true });
+new ResizeObserver(markSection).observe(document.querySelector("main"));
+markSection();
